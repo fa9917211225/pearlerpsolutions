@@ -431,7 +431,7 @@ $('make').oninput = $('ppl').onchange = ask;
 /* ---- region and language ---- */
 const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
 function apply() {
-  root.lang = lang; root.dir = L10N.rtl.includes(lang) ? 'rtl' : 'ltr';
+  root.lang = lang; root.dir = L10N.rtl.includes(lang) ? 'rtl' : 'ltr'; if (L10N.own) L10N.own(lang);
   document.querySelectorAll('[data-t]').forEach(e => { if (e.id !== 'bigT') e.textContent = T(e.dataset.t) });
   document.querySelectorAll('[data-ta]').forEach(e => e.setAttribute('aria-label', T(e.dataset.ta))); document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = T(e.dataset.tp));
   document.querySelectorAll('.lname').forEach(e => e.textContent = L10N.names[lang]);
