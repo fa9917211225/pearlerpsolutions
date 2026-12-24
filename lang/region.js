@@ -18,5 +18,8 @@
   var offer = chosen || get('pearl_rib') ? '' : lang !== 'en' ? 'en' : also[region] || '';
   window.L10N = { names: names, eng: eng, region: region, lang: lang, offer: offer, places: places, rtl: ['ur', 'ar'], bar: {"en": ["Read this site in another language", "Continue"], "hi": ["यह साइट दूसरी भाषा में पढ़ें", "आगे बढ़ें"], "mr": ["ही साइट दुसऱ्या भाषेत वाचा", "पुढे जा"], "gu": ["આ સાઇટ બીજી ભાષામાં વાંચો", "આગળ વધો"], "bn": ["সাইটটি অন্য ভাষায় পড়ুন", "এগিয়ে যান"], "ta": ["இந்தத் தளத்தை வேறு மொழியில் படியுங்கள்", "தொடரவும்"], "ur": ["یہ سائٹ کسی اور زبان میں پڑھیں", "آگے بڑھیں"], "ar": ["اقرأ هذا الموقع بلغة أخرى", "متابعة"]} };
   var r = document.documentElement; r.lang = lang; r.dir = lang === 'ur' || lang === 'ar' ? 'rtl' : 'ltr';
+  // Stops the browser from translating a language the visitor chose back into English. English can still be translated.
+  (window.L10N.own = function (l) { var m = document.querySelector('meta[name=google]'); r.translate = l === 'en';
+    if (l === 'en') { if (m) m.remove() } else if (!m) { m = document.createElement('meta'); m.name = 'google'; m.content = 'notranslate'; document.head.appendChild(m) } })(lang);
   if (lang !== 'en') { r.classList.add('wait'); setTimeout(function () { r.classList.remove('wait') }, 2500) }   // avoids a flash of English
 })();
